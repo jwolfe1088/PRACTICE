@@ -31,3 +31,15 @@ def test_invalid_space(password):
 ])
 def test_invalid_no_number(password):
     assert validate_password(password) is False
+
+
+@pytest.mark.parametrize("password", [
+    "abc def", #length too short, uses space and no number
+    "abcde fghijklmnopqr21", #length too long, uses space
+    " abcde7", #too short and uses a space
+    "abcdefg", #length too short and no number
+    "abcdefghijklmnopqrstu", #length too long and no number
+    "abcd efghij" #no number and uses space
+])
+def test_invalid_combined_rules(password):
+    assert validate_password(password) is False
