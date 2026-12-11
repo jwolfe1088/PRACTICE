@@ -6,7 +6,10 @@ import pytest
     (100, 90.00),
     (501, 400.80),
     (99, 99.00),
-    (101, 90.90)
+    (101, 90.90),
+    (99.99, 99.99),
+    (500.01, 400.01),
+    (0, 0.00)
 ])
 def test_discount(total, expected):
     assert apply_discount(total) == expected

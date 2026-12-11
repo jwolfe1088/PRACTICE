@@ -5,10 +5,10 @@ def apply_discount(total):
     Over $500: 20% off.
     Negative totals raise ValueError.
     """
+    if total < 0:
+        raise ValueError("total cannot be negative")
     if total > 500:
         return round(total * 0.8, 2)
     elif total >= 100:
         return round(total * 0.9, 2)
-    elif total < 0:
-        raise ValueError("total can not be negative")
     return total
